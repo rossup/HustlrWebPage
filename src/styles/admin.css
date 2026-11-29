@@ -117,8 +117,13 @@
 
 .ad-side-nav { margin-top: 16px; }
 html:not([data-ad-side='collapsed']) .ad-side {
+  overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html:not([data-ad-side='collapsed']) .ad-side::-webkit-scrollbar {
+  display: none;
 }
 .ad-side-foot {
   margin-top: auto;
