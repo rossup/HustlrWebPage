@@ -17,13 +17,14 @@ const MAX_BODY = 16384;
 const ID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
 const COLLECTION = /^(providers|bookings|users)$/;
 const RECORD = new RegExp(`^(providers|bookings|users)/${ID}$`);
+const FLAG_RECORD = new RegExp(`^flags/${ID}$`);
 const PROVIDER_ACTION = new RegExp(`^providers/${ID}/(verify|reject|suspend|restore)$`);
 // Guaranteed badge decisions. Their body is read like any other POST, so reject-badge can carry its reason.
 const BADGE_ACTION = new RegExp(`^providers/${ID}/(approve|reject)-badge$`);
 
 const ALLOWED: Record<string, RegExp[]> = {
   POST: [COLLECTION, PROVIDER_ACTION, BADGE_ACTION],
-  PATCH: [RECORD],
+  PATCH: [RECORD, FLAG_RECORD],
   DELETE: [RECORD],
 };
 
@@ -50,6 +51,7 @@ const handle: APIRoute = async ({ params, request, url, locals }) => {
   const path = (params.path ?? '').toLowerCase();
   const method = request.method as 'POST' | 'PATCH' | 'DELETE';
   if (!ALLOWED[method]?.some((pattern) => pattern.test(path))) return json({ error: 'Not found' }, 404);
+  if (FLAG_RECORD.test(path) && !locals.isSuperAdmin) return json({ error: 'Superadmin access required' }, 403);
 
   let body: unknown;
   if (method !== 'DELETE' && !PROVIDER_ACTION.test(path)) {
@@ -64,7 +66,11 @@ const handle: APIRoute = async ({ params, request, url, locals }) => {
   }
 
   try {
-    const result = await manageRequest(method, path, { body, adminEmail: locals.adminEmail });
+    const result = await manageRequest(method, path, {
+      body,
+      adminEmail: locals.adminEmail,
+      adminRole: locals.isSuperAdmin ? 'super_admin' : 'admin',
+    });
     if (!result) return json({ error: 'The bot backend is not connected.' }, 503);
     if (result.status >= 200 && result.status < 300) return json({ ok: true, record: result.body });
     if (result.status === 401 || result.status === 503) {

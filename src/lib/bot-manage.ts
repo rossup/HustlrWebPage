@@ -133,7 +133,7 @@ export interface ManageResult {
 export async function manageRequest(
   method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
   path: string,
-  options: { body?: unknown; adminEmail?: string } = {},
+  options: { body?: unknown; adminEmail?: string; adminRole?: string } = {},
 ): Promise<ManageResult | null> {
   const base = botEnv('BOT_API_URL');
   const key = botEnv('BOT_API_KEY');
@@ -146,12 +146,44 @@ export async function manageRequest(
       Accept: 'application/json',
       ...(options.body === undefined ? {} : { 'Content-Type': 'application/json' }),
       ...(options.adminEmail ? { 'X-Admin-Email': options.adminEmail } : {}),
+      ...(options.adminRole ? { 'X-Admin-Role': options.adminRole } : {}),
     },
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   const body = res.status === 204 ? null : await res.json().catch(() => null);
   return { status: res.status, body };
+}
+
+export interface EscalationFlag {
+  id: string;
+  phone_masked: string;
+  role: string;
+  category: string;
+  summary: string;
+  user_message: string | null;
+  status: 'open' | 'reviewed' | 'resolved';
+  visible_to: string;
+  created_at: string;
+  resolved_at: string | null;
+  resolved_by: string | null;
+}
+
+/** List flagged unfamiliar LLM situations for Super Admin review. */
+export async function manageFlags(statusFilter?: string): Promise<EscalationFlag[] | null> {
+  try {
+    const query = statusFilter ? `?status_filter=${encodeURIComponent(statusFilter)}` : '';
+    const result = await manageRequest('GET', `flags${query}`, { adminRole: 'super_admin' });
+    const body = result?.body as { flags?: EscalationFlag[] } | null | undefined;
+    if (!result || result.status !== 200 || !body || !Array.isArray(body.flags)) {
+      if (result) console.error(`[admin] bot API: could not list flags (${result.status})`);
+      return null;
+    }
+    return body.flags;
+  } catch (error) {
+    console.error('[admin] bot API: could not list flags', error);
+    return null;
+  }
 }
 
 /** Every record of one kind, newest first. Null when the bot backend isn't connected or the call fails. */

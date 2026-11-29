@@ -1,0 +1,166 @@
+---
+// /admin/flags — Super Admin view of unfamiliar situations and escalations flagged by the LLM.
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import StatTiles from '../../components/admin/StatTiles.astro';
+import { fmt } from '../../data/admin';
+import { loadAdminData } from '../../lib/admin-data';
+import { manageFlags } from '../../lib/bot-manage';
+
+export const prerender = false;
+
+const isSuperAdmin = Astro.locals.isSuperAdmin ?? false;
+if (!isSuperAdmin && Astro.locals.adminEmail) {
+  return Astro.redirect('/admin');
+}
+
+const statusParam = Astro.url.searchParams.get('status')?.trim().toLowerCase() || '';
+const activeFilter = ['open', 'reviewed', 'resolved'].includes(statusParam) ? statusParam : '';
+
+const [data, allFlags] = await Promise.all([
+  loadAdminData(),
+  manageFlags().catch(() => null),
+]);
+
+const items = allFlags ?? [];
+const filtered = activeFilter
+  ? items.filter((f) => f.status === activeFilter)
+  : items;
+
+const openCount = items.filter((f) => f.status === 'open').length;
+const reviewedCount = items.filter((f) => f.status === 'reviewed').length;
+const resolvedCount = items.filter((f) => f.status === 'resolved').length;
+
+const tiles = [
+  { label: 'Total flagged', value: fmt(items.length), note: 'Unfamiliar & escalated turns' },
+  { label: 'Open', value: fmt(openCount), note: 'Waiting for Superadmin review' },
+  { label: 'Reviewed', value: fmt(reviewedCount), note: 'Acknowledged by Superadmin' },
+  { label: 'Resolved', value: fmt(resolvedCount), note: 'Completed escalations' },
+];
+
+const timeFmt = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'Africa/Harare',
+});
+const fmtTs = (iso: string | null | undefined) => {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? '—' : timeFmt.format(d);
+};
+---
+
+<AdminLayout
+  title="Flagged escalations"
+  lead="Unfamiliar situations, complaints, and escalations flagged by the bot for Superadmin review."
+  active="flags"
+  data={data}
+>
+  <StatTiles slot="head" tiles={tiles} period={data.period} />
+
+  <section class="ad-card" aria-label="Flagged escalations">
+    <div class="ad-card-head">
+      <div>
+        <h2>Superadmin Flag Queue</h2>
+        <p>Only Superadmins can view and update flagged escalations.</p>
+      </div>
+      <div class="ad-filters" role="group" aria-label="Filter by status">
+        <a class:list={['ad-pill', { 'is-active': activeFilter === '' }]} href="/admin/flags">All ({items.length})</a>
+        <a class:list={['ad-pill', { 'is-active': activeFilter === 'open' }]} href="/admin/flags?status=open">Open ({openCount})</a>
+        <a class:list={['ad-pill', { 'is-active': activeFilter === 'reviewed' }]} href="/admin/flags?status=reviewed">Reviewed ({reviewedCount})</a>
+        <a class:list={['ad-pill', { 'is-active': activeFilter === 'resolved' }]} href="/admin/flags?status=resolved">Resolved ({resolvedCount})</a>
+      </div>
+    </div>
+
+    {allFlags === null ? (
+      <p class="ad-empty">Could not load flagged escalations from the bot backend. Check BOT_API_URL and BOT_API_KEY.</p>
+    ) : filtered.length === 0 ? (
+      <p class="ad-empty">No flagged escalations in this view.</p>
+    ) : (
+      <div class="ad-table-wrap">
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>User</th>
+              <th>Role</th>
+              <th>Category</th>
+              <th>Summary</th>
+              <th>User message</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((flag) => (
+              <tr data-flag-id={flag.id}>
+                <td>{fmtTs(flag.created_at)}</td>
+                <td><code>{flag.phone_masked}</code></td>
+                <td>{flag.role}</td>
+                <td><code>{flag.category}</code></td>
+                <td>{flag.summary}</td>
+                <td>{flag.user_message || '—'}</td>
+                <td>
+                  <span class:list={[
+                    'ad-status',
+                    flag.status === 'resolved' ? 'is-ok' : flag.status === 'reviewed' ? 'is-warn' : 'is-bad',
+                  ]}>
+                    {flag.status}
+                  </span>
+                </td>
+                <td>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    {flag.status !== 'reviewed' && (
+                      <button type="button" class="ad-btn ad-btn--sm" data-flag-action="reviewed" data-id={flag.id}>
+                        Review
+                      </button>
+                    )}
+                    {flag.status !== 'resolved' && (
+                      <button type="button" class="ad-btn ad-btn--sm" data-flag-action="resolved" data-id={flag.id}>
+                        Resolve
+                      </button>
+                    )}
+                    {flag.status !== 'open' && (
+                      <button type="button" class="ad-btn ad-btn--sm" data-flag-action="open" data-id={flag.id}>
+                        Reopen
+                      </button>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+
+  <script is:inline>
+    document.addEventListener('click', async function (event) {
+      var btn = event.target && event.target.closest ? event.target.closest('[data-flag-action]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-id');
+      var nextStatus = btn.getAttribute('data-flag-action');
+      if (!id || !nextStatus) return;
+      btn.disabled = true;
+      try {
+        var res = await fetch('/admin/api/flags/' + encodeURIComponent(id), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: nextStatus }),
+        });
+        if (!res.ok) {
+          var err = await res.json().catch(function () { return {}; });
+          alert(err.error || 'Could not update flag status.');
+          btn.disabled = false;
+          return;
+        }
+        window.location.reload();
+      } catch (e) {
+        alert('Network error updating flag.');
+        btn.disabled = false;
+      }
+    });
+  </script>
+</AdminLayout>
