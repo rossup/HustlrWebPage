@@ -66,10 +66,10 @@ const fmtTs = (iso: string | null | undefined) => {
         <p>Only Superadmins can view and update flagged escalations.</p>
       </div>
       <div class="ad-filters" role="group" aria-label="Filter by status">
-        <a class:list={['ad-pill', { 'is-active': activeFilter === '' }]} href="/admin/flags">All ({items.length})</a>
-        <a class:list={['ad-pill', { 'is-active': activeFilter === 'open' }]} href="/admin/flags?status=open">Open ({openCount})</a>
-        <a class:list={['ad-pill', { 'is-active': activeFilter === 'reviewed' }]} href="/admin/flags?status=reviewed">Reviewed ({reviewedCount})</a>
-        <a class:list={['ad-pill', { 'is-active': activeFilter === 'resolved' }]} href="/admin/flags?status=resolved">Resolved ({resolvedCount})</a>
+        <a class="ad-chip" style="display:inline-flex;align-items:center;text-decoration:none;" aria-pressed={activeFilter === '' ? 'true' : 'false'} href="/admin/flags">All ({items.length})</a>
+        <a class="ad-chip" style="display:inline-flex;align-items:center;text-decoration:none;" aria-pressed={activeFilter === 'open' ? 'true' : 'false'} href="/admin/flags?status=open">Open ({openCount})</a>
+        <a class="ad-chip" style="display:inline-flex;align-items:center;text-decoration:none;" aria-pressed={activeFilter === 'reviewed' ? 'true' : 'false'} href="/admin/flags?status=reviewed">Reviewed ({reviewedCount})</a>
+        <a class="ad-chip" style="display:inline-flex;align-items:center;text-decoration:none;" aria-pressed={activeFilter === 'resolved' ? 'true' : 'false'} href="/admin/flags?status=resolved">Resolved ({resolvedCount})</a>
       </div>
     </div>
 
@@ -104,7 +104,7 @@ const fmtTs = (iso: string | null | undefined) => {
                 <td>
                   <span class:list={[
                     'ad-status',
-                    flag.status === 'resolved' ? 'is-ok' : flag.status === 'reviewed' ? 'is-warn' : 'is-bad',
+                    flag.status === 'resolved' ? 'ad-status--confirmed' : flag.status === 'reviewed' ? 'ad-status--pending' : 'ad-status--cancelled',
                   ]}>
                     {flag.status}
                   </span>
@@ -112,17 +112,17 @@ const fmtTs = (iso: string | null | undefined) => {
                 <td>
                   <div style="display:flex; gap:6px; flex-wrap:wrap;">
                     {flag.status !== 'reviewed' && (
-                      <button type="button" class="ad-btn ad-btn--sm" data-flag-action="reviewed" data-id={flag.id}>
+                      <button type="button" class="ad-chip" data-flag-action="reviewed" data-id={flag.id}>
                         Review
                       </button>
                     )}
                     {flag.status !== 'resolved' && (
-                      <button type="button" class="ad-btn ad-btn--sm" data-flag-action="resolved" data-id={flag.id}>
+                      <button type="button" class="ad-chip" data-flag-action="resolved" data-id={flag.id}>
                         Resolve
                       </button>
                     )}
                     {flag.status !== 'open' && (
-                      <button type="button" class="ad-btn ad-btn--sm" data-flag-action="open" data-id={flag.id}>
+                      <button type="button" class="ad-chip" data-flag-action="open" data-id={flag.id}>
                         Reopen
                       </button>
                     )}

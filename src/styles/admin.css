@@ -115,7 +115,11 @@
 .ad-side-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 .ad-side-toggle svg { width: 14px; height: 14px; transition: transform 0.34s var(--ad-side-ease); }
 
-.ad-side-nav { margin-top: 22px; }
+.ad-side-nav { margin-top: 16px; }
+html:not([data-ad-side='collapsed']) .ad-side {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
 .ad-side-foot {
   margin-top: auto;
   padding-top: 12px;
@@ -144,7 +148,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 40px;
+  height: 38px;
   padding: 0 4px;
   border-radius: 12px;
   color: #33463c;
