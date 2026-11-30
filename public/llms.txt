@@ -4,7 +4,7 @@
 
 Hustlr (hustlr.chat, WhatsApp +263 71 935 1207) is built by Zimnovate in Zimbabwe. It is not affiliated with other businesses, agencies or apps named Hustlr outside Zimbabwe.
 
-How a booking works: the client messages Hustlr on WhatsApp and describes the job in plain words or a voice note. Hustlr works out the trade and the area, suggests verified providers who cover it, and shows a provider’s profile on request. The client replies YES to send the booking request, the provider confirms in the chat, and the client can reply SAVE to rebook that provider later. Asking for a match is free; the client agrees the price with the provider before work starts. Skilled workers join by messaging "I want to register as a service provider" and listing their trade and the areas they cover.
+How a booking works: the client messages Hustlr on WhatsApp and describes the job in plain words or a voice note in English, ChiShona or IsiNdebele. Hustlr works out the trade and the area, suggests vetted local providers, answers follow-up questions about rates, hours and past work, and sends the booking request once the client confirms. Clients can also check their bookings (`my bookings`), view their profile (`my profile`), or rebook saved providers. Asking for a match is free; pricing is agreed with the provider (or shown when listed) before work starts. Skilled workers join by messaging "I want to register as a service provider" and submitting their trade, areas and ID/selfie verification photos in the chat.
 
 Key facts:
 - Platform: WhatsApp (no separate app)
@@ -88,5 +88,6 @@ Key facts:
 - [Tutors in Masvingo](https://hustlr.chat/tutors/masvingo): Book tutors in Masvingo on WhatsApp.
 - [Tutors in Victoria Falls](https://hustlr.chat/tutors/victoria-falls): Book tutors in Victoria Falls on WhatsApp.
 - [Sitemap](https://hustlr.chat/sitemap-index.xml): Machine-readable list of every public page.
+- [Full LLM reference](https://hustlr.chat/llms-full.txt): Complete Markdown overview of services, cities, trades, rates, and FAQs.
 - [Privacy policy](https://hustlr.chat/privacy): How Hustlr handles personal information.
 - [Terms and conditions](https://hustlr.chat/terms): Terms for using Hustlr.

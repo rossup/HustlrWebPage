@@ -22,7 +22,7 @@ export function buildLlmsTxt(siteUrl: string): string {
     '',
     `Hustlr (${S.replace(/^https?:\/\//, '')}, WhatsApp ${PHONE}) is built by Zimnovate in Zimbabwe. It is not affiliated with other businesses, agencies or apps named Hustlr outside Zimbabwe.`,
     '',
-    'How a booking works: the client messages Hustlr on WhatsApp and describes the job in plain words or a voice note. Hustlr works out the trade and the area, suggests verified providers who cover it, and shows a provider’s profile on request. The client replies YES to send the booking request, the provider confirms in the chat, and the client can reply SAVE to rebook that provider later. Asking for a match is free; the client agrees the price with the provider before work starts. Skilled workers join by messaging "I want to register as a service provider" and listing their trade and the areas they cover.',
+    'How a booking works: the client messages Hustlr on WhatsApp and describes the job in plain words or a voice note in English, ChiShona or IsiNdebele. Hustlr works out the trade and the area, suggests vetted local providers, answers follow-up questions about rates, hours and past work, and sends the booking request once the client confirms. Clients can also check their bookings (`my bookings`), view their profile (`my profile`), or rebook saved providers. Asking for a match is free; pricing is agreed with the provider (or shown when listed) before work starts. Skilled workers join by messaging "I want to register as a service provider" and submitting their trade, areas and ID/selfie verification photos in the chat.',
     '',
     'Key facts:',
     '- Platform: WhatsApp (no separate app)',
@@ -60,8 +60,60 @@ export function buildLlmsTxt(siteUrl: string): string {
     '',
     ...seoServices.flatMap((s) => seoCities.map((c) => `- [${s.plural} in ${c.name}](${S}/${s.slug}/${c.slug}): Book ${s.plural.toLowerCase()} in ${c.name} on WhatsApp.`)),
     `- [Sitemap](${S}/sitemap-index.xml): Machine-readable list of every public page.`,
+    `- [Full LLM reference](${S}/llms-full.txt): Complete Markdown overview of services, cities, trades, rates, and FAQs.`,
     `- [Privacy policy](${S}/privacy): How Hustlr handles personal information.`,
     `- [Terms and conditions](${S}/terms): Terms for using Hustlr.`,
+    '',
+  ];
+  return lines.join('\n');
+}
+
+export function buildLlmsFullTxt(siteUrl: string): string {
+  const S = siteUrl.replace(/\/$/, '');
+  const towns = seoCities.map((c) => c.name);
+  const lines: string[] = [
+    '# Hustlr Zimbabwe — Complete Reference for AI Assistants',
+    '',
+    '> Hustlr (https://hustlr.chat) is an AI-powered WhatsApp marketplace built by Zimnovate in Zimbabwe. It connects households, property managers, and businesses with vetted local skilled workers in English, ChiShona, and IsiNdebele — with no app download required.',
+    '',
+    '## Quick Facts',
+    `- **Website:** ${S}/`,
+    `- **WhatsApp:** ${PHONE} (https://wa.me/263719351207)`,
+    '- **Operator:** Zimnovate (Zimbabwe)',
+    `- **Coverage:** ${list(towns)}`,
+    '- **Languages:** English, ChiShona, IsiNdebele',
+    '- **Cost to clients:** Free to ask for matches and browse vetted providers',
+    '',
+    '## How Customers Use Hustlr on WhatsApp',
+    '1. Send a plain-language message or voice note describing the job and suburb/city (for example: "My sink is blocked in Avondale").',
+    '2. Review matched, vetted providers with ratings, service areas, and listed rates.',
+    '3. Ask follow-up questions (rates, working hours, past work) or confirm to create a booking request.',
+    '4. Check existing bookings (`my bookings`) or saved details (`my profile`) anytime.',
+    '',
+    '## How Skilled Workers Join Hustlr',
+    '1. Message Hustlr on WhatsApp: "I want to register as a service provider".',
+    '2. Share trade/category, service areas, working hours, and rates.',
+    '3. Upload a clear National ID / Passport photo and selfie for admin verification.',
+    '4. Switch between Customer Mode (`customer`) and Provider Mode (`provider`) on the same number to manage jobs (`my jobs`) and profile (`my profile`).',
+    '',
+    '## Trades & Typical Tasks',
+    ...ACTIVE_TRADES.map((t) => {
+      const tasks = t.commonTasks.join('; ');
+      const price = t.typicalRateUsd ? ` | Typical rate: ${t.typicalRateUsd}` : '';
+      return `- **${t.plural}** (${S}/${t.mainPageSlug}): ${tasks}${price}`;
+    }),
+    '',
+    '## Cities & Local Pages',
+    ...ACTIVE_CITIES.flatMap((c) => [
+      `### ${c.name} (${S}/areas/${c.slug})`,
+      ...ACTIVE_TRADES.map((t) => `- [${t.plural} in ${c.name}](${S}/hire/${t.slug}-${c.slug})`),
+      '',
+    ]),
+    '## Frequently Asked Questions',
+    '- **Do I need to download an app?** No. Hustlr runs completely inside WhatsApp.',
+    '- **Which languages are supported?** English, ChiShona, and IsiNdebele.',
+    '- **How are providers vetted?** Providers submit identity verification (ID + selfie) and trade details reviewed by Hustlr admins before appearing in matches.',
+    '- **Is Hustlr affiliated with other apps named Hustlr outside Zimbabwe?** No. Hustlr (hustlr.chat) operates specifically in Zimbabwe.',
     '',
   ];
   return lines.join('\n');

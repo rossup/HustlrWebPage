@@ -1,0 +1,54 @@
+# Hustlr Zimbabwe — Complete Reference for AI Assistants
+
+> Hustlr (https://hustlr.chat) is an AI-powered WhatsApp marketplace built by Zimnovate in Zimbabwe. It connects households, property managers, and businesses with vetted local skilled workers in English, ChiShona, and IsiNdebele — with no app download required.
+
+## Quick Facts
+- **Website:** https://hustlr.chat/
+- **WhatsApp:** +263 71 935 1207 (https://wa.me/263719351207)
+- **Operator:** Zimnovate (Zimbabwe)
+- **Coverage:** Harare, Chitungwiza, Bulawayo, Mutare, Gweru, Kwekwe, Masvingo and Victoria Falls
+- **Languages:** English, ChiShona, IsiNdebele
+- **Cost to clients:** Free to ask for matches and browse vetted providers
+
+## How Customers Use Hustlr on WhatsApp
+1. Send a plain-language message or voice note describing the job and suburb/city (for example: "My sink is blocked in Avondale").
+2. Review matched, vetted providers with ratings, service areas, and listed rates.
+3. Ask follow-up questions (rates, working hours, past work) or confirm to create a booking request.
+4. Check existing bookings (`my bookings`) or saved details (`my profile`) anytime.
+
+## How Skilled Workers Join Hustlr
+1. Message Hustlr on WhatsApp: "I want to register as a service provider".
+2. Share trade/category, service areas, working hours, and rates.
+3. Upload a clear National ID / Passport photo and selfie for admin verification.
+4. Switch between Customer Mode (`customer`) and Provider Mode (`provider`) on the same number to manage jobs (`my jobs`) and profile (`my profile`).
+
+## Trades & Typical Tasks
+- **Plumbers** (https://hustlr.chat/plumbers): Burst pipe and leak detection; Geyser installation and element replacement; Borehole and JoJo tank booster pump plumbing; Blocked drains and bathroom fittings
+- **Solar System Installers** (https://hustlr.chat/undefined): 3kVA to 10kVA hybrid inverter set-up; Lithium (LiFePO4) battery bank sizing; Roof solar panel mounting and earthing; DB board changeover and surge protection
+- **Electricians** (https://hustlr.chat/electricians): DB board repairs, breaker replacements and tripping faults; Full house wiring, tubing and ZESA meter box preparation; Security lighting, gate motor and intercom wiring; Stove, oven and geyser thermostat electrical repairs
+- **Tilers** (https://hustlr.chat/undefined): Porcelain and ceramic floor tiling for lounges and kitchens; Bathroom and shower wall tiling with waterproofing; Old tile removal, floor screeding and levelling; Verandah, driveway and outdoor non-slip paving tiles
+- **Painters** (https://hustlr.chat/undefined): Interior room repainting, crack filling and skim coating; Exterior house and Durawall weatherguard painting; Ceiling repairs, cornices and damp-proofing treatment; Roof painting, steel gate and burglar bar priming
+- **Mechanics** (https://hustlr.chat/undefined): Mobile call-outs: on-site OBD2 computer diagnostics and cars that won’t start; Minor and major vehicle servicing (oil, filters, spark plugs); Brake pads, suspension, shocks and wheel bearing repairs; Alternator, starter motor and clutch replacements
+
+## Cities & Local Pages
+### Harare (https://hustlr.chat/areas/harare)
+- [Plumbers in Harare](https://hustlr.chat/hire/plumber-harare)
+- [Solar System Installers in Harare](https://hustlr.chat/hire/solar-installer-harare)
+- [Electricians in Harare](https://hustlr.chat/hire/electrician-harare)
+- [Tilers in Harare](https://hustlr.chat/hire/tiler-harare)
+- [Painters in Harare](https://hustlr.chat/hire/painter-harare)
+- [Mechanics in Harare](https://hustlr.chat/hire/mechanic-harare)
+
+### Bulawayo (https://hustlr.chat/areas/bulawayo)
+- [Plumbers in Bulawayo](https://hustlr.chat/hire/plumber-bulawayo)
+- [Solar System Installers in Bulawayo](https://hustlr.chat/hire/solar-installer-bulawayo)
+- [Electricians in Bulawayo](https://hustlr.chat/hire/electrician-bulawayo)
+- [Tilers in Bulawayo](https://hustlr.chat/hire/tiler-bulawayo)
+- [Painters in Bulawayo](https://hustlr.chat/hire/painter-bulawayo)
+- [Mechanics in Bulawayo](https://hustlr.chat/hire/mechanic-bulawayo)
+
+## Frequently Asked Questions
+- **Do I need to download an app?** No. Hustlr runs completely inside WhatsApp.
+- **Which languages are supported?** English, ChiShona, and IsiNdebele.
+- **How are providers vetted?** Providers submit identity verification (ID + selfie) and trade details reviewed by Hustlr admins before appearing in matches.
+- **Is Hustlr affiliated with other apps named Hustlr outside Zimbabwe?** No. Hustlr (hustlr.chat) operates specifically in Zimbabwe.

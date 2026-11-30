@@ -6,25 +6,29 @@ import type { AstroIntegration } from 'astro';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { buildLlmsTxt } from '../lib/llmsTxt';
+import { buildLlmsTxt, buildLlmsFullTxt } from '../lib/llmsTxt';
 
 export function generateLlmsTxt(): AstroIntegration {
   let siteUrl = '';
   let publicDir = '';
 
-  const write = (log: (msg: string) => void) => {
-    const content = buildLlmsTxt(siteUrl);
-    const file = join(publicDir, 'llms.txt');
+  const writeIfChanged = (filename: string, content: string, log: (msg: string) => void) => {
+    const file = join(publicDir, filename);
     let current = '';
     try {
       current = readFileSync(file, 'utf-8');
     } catch {
       // first run: no file yet
     }
-    if (current === content) return; // unchanged: don't touch the file (avoids needless reloads and Git noise)
+    if (current === content) return;
     mkdirSync(publicDir, { recursive: true });
     writeFileSync(file, content, 'utf-8');
-    log(`Updated public/llms.txt (${(content.match(/\/hire\//g) ?? []).length} local trade pages)`);
+    log(`Updated public/${filename}`);
+  };
+
+  const write = (log: (msg: string) => void) => {
+    writeIfChanged('llms.txt', buildLlmsTxt(siteUrl), log);
+    writeIfChanged('llms-full.txt', buildLlmsFullTxt(siteUrl), log);
   };
 
   return {

@@ -30,4 +30,16 @@ Disallow: /api/
 Disallow: /admin/
 Disallow: /login
 
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /login
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /login
+
 Sitemap: https://hustlr.chat/sitemap-index.xml
