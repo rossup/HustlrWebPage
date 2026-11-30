@@ -88,6 +88,37 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="en-ZW" href={canonical} />
+        <link rel="alternate" hreflang="x-default" href={canonical} />
+        {/* Link-preview tags first: WhatsApp and other mobile crawlers read only the start of <head> */}
+        <meta property="og:site_name" content="Hustlr Zimbabwe" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_ZW" />
+        <meta property="og:locale:alternate" content="sn_ZW" />
+        <meta property="og:locale:alternate" content="nd_ZW" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={imageUrl} />
+        <meta property="og:image:secure_url" content={imageUrl} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={ogImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={imageUrl} />
+        <meta name="twitter:image:alt" content={ogImageAlt} />
+      </>
+    )}
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM context" />
     {/* Display boards and TVs (e.g. HIK Vision Android panels) report a phone-sized width,
         so the site would show its mobile layout. On those screens, lay the page out at desktop
         width instead. Add ?view=desktop or ?view=mobile to any URL to force a layout on that
@@ -128,32 +159,6 @@ const jsonLd = {
         } catch (e) {}
       })();
     </script>
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {!noindex && <link rel="canonical" href={canonical} />}
-    {/* Link-preview tags first: WhatsApp and other mobile crawlers read only the start of <head> */}
-    {!noindex && (
-      <>
-        <meta property="og:site_name" content="Hustlr Zimbabwe" />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="en_ZW" />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image" content={imageUrl} />
-        <meta property="og:image:secure_url" content={imageUrl} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={ogImageAlt} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={imageUrl} />
-        <meta name="twitter:image:alt" content={ogImageAlt} />
-      </>
-    )}
-    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM context" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
