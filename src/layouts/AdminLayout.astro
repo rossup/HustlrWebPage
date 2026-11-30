@@ -14,7 +14,7 @@ interface Props {
   /** One line under the heading saying what the page is for. */
   lead?: string;
   /** Which sidebar link is the current page. */
-  active: 'overview' | 'chats' | 'sessions' | 'breakdowns' | 'bookings' | 'providers' | 'users' | 'flags';
+  active: 'overview' | 'growth' | 'chats' | 'sessions' | 'breakdowns' | 'bookings' | 'providers' | 'users' | 'flags';
   /** Everything the dashboard shows (from src/lib/admin-data.ts) */
   data: AdminData;
 }
@@ -35,6 +35,7 @@ const liveSessions = data.sessions?.recent.filter((s) => s.outcome === 'In progr
 // One sidebar link per admin page
 const sideLinks: { id: Props['active']; href: string; label: string; icon: AdminIconName; badge?: number; badgeLabel?: string }[] = [
   { id: 'overview', href: '/admin', label: 'Overview', icon: 'overview' },
+  { id: 'growth', href: '/admin/growth', label: 'Growth', icon: 'growth' },
   { id: 'chats', href: '/admin/chats', label: 'Chats', icon: 'chats' },
   { id: 'sessions', href: '/admin/sessions', label: 'Sessions', icon: 'sessions', badge: liveSessions, badgeLabel: 'in progress' },
   { id: 'breakdowns', href: '/admin/breakdowns', label: 'Breakdowns', icon: 'breakdowns' },

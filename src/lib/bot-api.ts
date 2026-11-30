@@ -190,3 +190,51 @@ export async function loadConsentedConversationDetail(userPhone: string): Promis
   if (!res.ok) throw new Error(`bot API answered ${res.status}`);
   return (await res.json()) as ConsentedConversationDetail;
 }
+
+export interface InteractionBucket {
+  key: string;
+  label: string;
+  users: number;
+  sessions: number;
+  messages: number;
+}
+
+export interface GrowthComparison {
+  current: number;
+  previous: number;
+  delta: number;
+  pct: number;
+  trend: 'growing' | 'declining' | 'steady';
+}
+
+export interface InteractionGrowth {
+  daily: InteractionBucket[];
+  weekly: InteractionBucket[];
+  monthly: InteractionBucket[];
+  comparisons: {
+    day: GrowthComparison;
+    week: GrowthComparison;
+    month: GrowthComparison;
+  };
+  totals: {
+    unique_users_12m: number;
+    total_sessions_12m: number;
+    total_messages_12m: number;
+    today_users: number;
+    week_users: number;
+    month_users: number;
+  };
+}
+
+export async function loadBotGrowth(): Promise<InteractionGrowth | null> {
+  const base = botEnv('BOT_API_URL');
+  const key = botEnv('BOT_API_KEY');
+  if (!base || !key) return null;
+
+  const res = await fetch(new URL('/admin/interactions', base), {
+    headers: { Authorization: `Bearer ${key}`, Accept: 'application/json' },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!res.ok) throw new Error(`bot API answered ${res.status}`);
+  return (await res.json()) as InteractionGrowth;
+}
