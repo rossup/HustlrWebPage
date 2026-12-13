@@ -17,6 +17,12 @@ const REFRESH_COOKIE = 'hz_admin_rt';
 const REFRESH_MAX_AGE = 60 * 60 * 24 * 30;
 const TIMEOUT_MS = 8000;
 
+/**
+ * Where invite links land: the admin sign-in page on the live site. Must also be listed in
+ * Supabase > Authentication > URL Configuration > Redirect URLs, or Supabase falls back to its Site URL.
+ */
+export const ADMIN_LOGIN_URL = 'https://hustlr.chat/login';
+
 /** Built-in owner superadmin emails so the site owner always has superadmin rights. */
 const DEFAULT_SUPERADMINS = ['vincent@uncommon.org', 'vinmugondora@gmail.com'];
 
@@ -198,8 +204,8 @@ export const sendRecovery = async (email: string, redirectTo: string): Promise<v
  */
 export const inviteAdmin = async (
   email: string,
-  redirectTo = 'https://hustlr.chat',
-  invitedBy = 'vincent@uncommon.org',
+  redirectTo = ADMIN_LOGIN_URL,
+  invitedBy: string,
   role: 'admin' | 'superadmin' = 'admin',
 ): Promise<void> => {
   const cleanEmail = email.trim().toLowerCase();

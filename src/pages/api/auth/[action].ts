@@ -9,6 +9,7 @@
 // Supabase is only ever called from here, see src/lib/supabase-auth.ts.
 import type { APIRoute } from 'astro';
 import {
+  ADMIN_LOGIN_URL,
   AuthFailure,
   accessTokenFrom,
   clearSession,
@@ -139,7 +140,7 @@ export const POST: APIRoute = async ({ params, request, cookies, url }) => {
         }
         const role = body.role === 'superadmin' ? 'superadmin' : 'admin';
         try {
-          await inviteAdmin(email, 'https://hustlr.chat', caller.email, role);
+          await inviteAdmin(email, ADMIN_LOGIN_URL, caller.email, role);
         } catch (error) {
           if (error instanceof AuthFailure && error.status < 500 && error.status !== 429) {
             return json({ error: error.message || 'Could not send the invitation.' }, 400);
