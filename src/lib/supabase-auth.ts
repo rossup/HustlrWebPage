@@ -24,7 +24,7 @@ const TIMEOUT_MS = 8000;
 export const ADMIN_LOGIN_URL = 'https://hustlr.chat/login';
 
 /** Built-in owner superadmin emails so the site owner always has superadmin rights. */
-const DEFAULT_SUPERADMINS = ['vincent@uncommon.org', 'vinmugondora@gmail.com'];
+const DEFAULT_SUPERADMINS = ['vincent@uncommon.org', 'vinmugondora@gmail.com', 'vincentmugondora1@gmail.com'];
 
 /**
  * Fallback project URL and publishable (anon) key so Netlify SSR functions work out of the box
