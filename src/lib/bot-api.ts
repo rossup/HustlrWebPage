@@ -122,18 +122,21 @@ export async function loadBotSummary(win: Window): Promise<BotSummary | null> {
   return summary;
 }
 
-export interface ConsentedConversationSummary {
+/** One row per WhatsApp chat. Message text is null unless the user opted in to share transcripts. */
+export interface ChatSummary {
   user_phone: string;
   full_name: string;
-  location: string;
-  message_count: number;
-  last_message_at: string | null;
-  last_message_preview: string;
-  last_flow: string | null;
+  transcript_shared: boolean;
+  session_count: number;
+  last_activity_at: string | null;
+  /** Null when transcript_shared is false */
+  message_count: number | null;
+  /** Null when transcript_shared is false */
+  last_message_preview: string | null;
 }
 
-export interface ConsentedConversationList {
-  items: ConsentedConversationSummary[];
+export interface ChatList {
+  items: ChatSummary[];
   total: number;
   page: number;
   page_size: number;
@@ -156,12 +159,12 @@ export interface ConsentedConversationDetail {
   messages: ConsentedConversationMessage[];
 }
 
-export async function loadConsentedConversations(page = 1, search = ''): Promise<ConsentedConversationList | null> {
+export async function loadChatList(page = 1, search = ''): Promise<ChatList | null> {
   const base = botEnv('BOT_API_URL');
   const key = botEnv('BOT_API_KEY');
   if (!base || !key) return null;
 
-  const url = new URL('/admin/conversations', base);
+  const url = new URL('/admin/chats', base);
   url.searchParams.set('page', String(page));
   url.searchParams.set('page_size', '20');
   if (search.trim()) url.searchParams.set('search', search.trim());
@@ -171,7 +174,7 @@ export async function loadConsentedConversations(page = 1, search = ''): Promise
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`bot API answered ${res.status}`);
-  return (await res.json()) as ConsentedConversationList;
+  return (await res.json()) as ChatList;
 }
 
 export async function loadConsentedConversationDetail(userPhone: string): Promise<ConsentedConversationDetail | null> {
