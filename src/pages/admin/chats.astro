@@ -6,7 +6,7 @@ import DailyChart from '../../components/admin/DailyChart.astro';
 import BarList from '../../components/admin/BarList.astro';
 import { fmt, pct } from '../../data/admin';
 import { loadAdminData } from '../../lib/admin-data';
-import { loadConsentedConversations, loadConsentedConversationDetail } from '../../lib/bot-api';
+import { loadChatList, loadConsentedConversationDetail } from '../../lib/bot-api';
 
 export const prerender = false;
 
@@ -16,8 +16,8 @@ const pageParam = Math.max(1, Number.parseInt(Astro.url.searchParams.get('page')
 
 const [data, conversations, selectedConversation] = await Promise.all([
   loadAdminData(),
-  loadConsentedConversations(pageParam, searchQuery).catch((error) => {
-    console.error('[admin/chats] could not load consented conversations', error);
+  loadChatList(pageParam, searchQuery).catch((error) => {
+    console.error('[admin/chats] could not load chat list', error);
     return null;
   }),
   selectedPhone
@@ -98,18 +98,18 @@ const tiles = [
     </section>
   )}
 
-  <section class="ad-card" style="margin-top: 24px;" aria-label="Shared WhatsApp conversations">
+  <section class="ad-card" style="margin-top: 24px;" aria-label="All WhatsApp chats">
     <div class="ad-card-head">
       <div>
-        <h2>Shared WhatsApp conversations</h2>
-        <p>Users who agreed to share their chats with Hustlr employees to improve our services</p>
+        <h2>All WhatsApp chats</h2>
+        <p>Every chat with the Hustlr bot. Message text is shown only for users who agreed to share their chats with Hustlr employees to improve our services.</p>
       </div>
       <form method="get" action="/admin/chats" style="display:flex;gap:8px;align-items:center;">
         <input
           type="search"
           name="q"
           value={searchQuery}
-          placeholder="Search name, phone, location..."
+          placeholder="Search name or phone..."
           style="padding:6px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.35);font-size:13px;"
         />
         <button type="submit" class="ad-more" style="cursor:pointer;">Search</button>
@@ -117,16 +117,16 @@ const tiles = [
     </div>
 
     {conversations === null ? (
-      <p class="ad-empty">Shared conversations unavailable — make sure the latest bot backend is deployed and BOT_API_URL / BOT_API_KEY are set.</p>
+      <p class="ad-empty">Chat list unavailable — make sure the latest bot backend is deployed and BOT_API_URL / BOT_API_KEY are set.</p>
     ) : conversations.items.length === 0 ? (
-      <p class="ad-empty">No consented conversations yet.</p>
+      <p class="ad-empty">No WhatsApp chats yet.</p>
     ) : (
       <div style="overflow-x:auto;">
         <table class="ad-table" style="width:100%;border-collapse:collapse;">
           <thead>
             <tr>
               <th style="text-align:left;padding:8px 10px;">User</th>
-              <th style="text-align:left;padding:8px 10px;">Location</th>
+              <th style="text-align:left;padding:8px 10px;">Sessions</th>
               <th style="text-align:left;padding:8px 10px;">Messages</th>
               <th style="text-align:left;padding:8px 10px;">Latest message</th>
               <th style="text-align:left;padding:8px 10px;">Last activity</th>
@@ -140,19 +140,23 @@ const tiles = [
                   <strong>{c.full_name}</strong>
                   <div style="font-size:12px;opacity:0.7;">{c.user_phone}</div>
                 </td>
-                <td style="padding:10px;">{c.location || '—'}</td>
-                <td style="padding:10px;">{fmt(c.message_count)}</td>
+                <td style="padding:10px;">{fmt(c.session_count)}</td>
+                <td style="padding:10px;">{c.transcript_shared ? fmt(c.message_count ?? 0) : '—'}</td>
                 <td style="padding:10px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-                  {c.last_message_preview || '—'}
+                  {c.transcript_shared ? (c.last_message_preview || '—') : <span style="opacity:0.7;">Not shared by user</span>}
                 </td>
-                <td style="padding:10px;white-space:nowrap;">{fmtTs(c.last_message_at)}</td>
+                <td style="padding:10px;white-space:nowrap;">{fmtTs(c.last_activity_at)}</td>
                 <td style="padding:10px;text-align:right;white-space:nowrap;">
-                  <a
-                    class="ad-more"
-                    href={`/admin/chats?phone=${encodeURIComponent(c.user_phone)}${searchQuery ? `&q=${encodeURIComponent(searchQuery)}` : ''}`}
-                  >
-                    Review <span aria-hidden="true">&rarr;</span>
-                  </a>
+                  {c.transcript_shared ? (
+                    <a
+                      class="ad-more"
+                      href={`/admin/chats?phone=${encodeURIComponent(c.user_phone)}${searchQuery ? `&q=${encodeURIComponent(searchQuery)}` : ''}`}
+                    >
+                      Review <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  ) : (
+                    <span style="opacity:0.6;font-size:13px;">No transcript</span>
+                  )}
                 </td>
               </tr>
             ))}
